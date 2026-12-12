@@ -85,29 +85,48 @@ At startup the script prints the device, dataset and split sizes, frozen and tra
 
 ```bash
 # held-out validation split (labelled -> prints Pearson / RMSE)
-python test.py --checkpoint checkpoints/best.pt --dataset_dir ./dataset --split val
+python test.py --checkpoint checkpoints/best.pt --dataset_dir ./dataset --split val --output preds.csv
 # provided test set (unlabelled -> true_score left empty, metrics reported as unavailable)
-python test.py --checkpoint checkpoints/best.pt --dataset_dir ./dataset --split test --output preds.csv
+python test.py --checkpoint checkpoints/best.pt --dataset_dir ./dataset --split test --output preds_test.csv
 ```
 
-`preds.csv` has the columns `sample_id,true_score,predicted_score`, in the original CSV order (no shuffling; the script asserts this). Augmentation is disabled. `--max_audio_sec` defaults to the value used in training.
+Committed results from the final `best.pt`: [`preds.csv`](preds.csv) is the validation split (14 clips, with true scores), and [`preds_test.csv`](preds_test.csv) is the unlabelled test split (32 clips). `test.csv` has no labels, so `true_score` is empty there and no metric can be computed.
+
+Each file has the columns `sample_id,true_score,predicted_score`, in the original CSV order (no shuffling; the script asserts this). Augmentation is disabled. `--max_audio_sec` defaults to the value used in training.
 
 ## 7. Checkpoints
 
 `checkpoints/latest.pt` is written every epoch. `checkpoints/best.pt` is written whenever validation RMSE improves. Each checkpoint holds the model state dict (**trainable weights only**; the frozen encoders are re-loaded from the HF cache, so a checkpoint is about 30 MB, including the AdamW state, instead of about 800 MB), the optimizer and scheduler state dicts, the epoch, the full config, the best and current validation metrics, the seed, and the train/validation IDs. Checkpoints are loaded with `torch.load(..., map_location="cpu", weights_only=True)`, and loading fails if any non-encoder key is missing or unexpected.
 
-## 8. Data privacy and Git
+## 8. Results (real CPU run)
 
-`dataset/`, audio files, checkpoints (`*.pt` etc.), the transcript cache (`cache/`), `preds.csv`, virtual environments and model caches are all listed in `.gitignore`. `git check-ignore dataset/` confirms the dataset is excluded. The dataset is never modified.
+The full console output is in [`train_log.txt`](train_log.txt). Command: `python train.py --dataset_dir ./dataset --device cpu --epochs 6`, all other arguments at their defaults. Hardware: Ryzen 5 5600H, about 4.8 min per epoch.
 
-## 9. Known limitations
+| Epoch | Train loss | Val Pearson | Val RMSE |
+|---|---|---|---|
+| 1 | 0.647 | 0.626 | 0.751 |
+| 2 | 0.583 | 0.602 | 0.712 |
+| 3 | 0.599 | 0.602 | 0.700 |
+| 4 | 0.542 | 0.619 | 0.675 |
+| 5 | 0.516 | 0.620 | 0.668 |
+| 6 | 0.526 | 0.621 | **0.668** (best) |
+
+Additional validation agreement (not required by the spec; this is regression, so accuracy and F1 only apply after rounding): exact match after rounding to the nearest 0.5 is 4/14, within ±0.5 is 9/14, within ±1.0 is 12/14, and MAE is 0.51.
+
+For reference, always predicting the training mean (2.87) gives a validation RMSE of about 0.754. `test.py --split val` on `checkpoints/best.pt` reproduces Pearson 0.6205 and RMSE 0.6678 exactly. Predictions are still compressed toward the mean (2.47–2.99 on validation), which is expected with 54 training clips and only 84 optimizer steps. With only 14 validation clips, these numbers are noisy.
+
+## 9. Data privacy and Git
+
+`dataset/`, audio files, checkpoints (`*.pt` etc.), the transcript cache (`cache/`), virtual environments and model caches are all listed in `.gitignore`. `git check-ignore dataset/` confirms the dataset is excluded. The dataset is never modified.
+
+## 10. Known limitations
 
 * There are only 68 labelled clips (54 for training), so validation metrics on 14 clips are very noisy. Treat them as a smoke test, not as a measure of model quality.
 * Transcripts are ASR output (wav2vec2-base-960h greedy CTC: no punctuation, some word errors on accented or spontaneous speech). These errors feed into the text stream.
 * The spec puts normalisation after augmentation. As a result, the per-utterance wav2vec normalisation cancels most of the random-gain effect, and gain mainly changes the absolute noise level before normalisation. The order is kept because the spec requires it.
 * The frozen wav2vec2 encoder runs clip by clip (no padding), which is exact but slower than batched inference. CPU time is dominated by the two frozen encoders. With the default `--max_audio_sec 30`, one epoch (54 training plus 14 validation clips) took about 5 min (307 s) on a Ryzen 5 5600H (6 cores / 12 threads). `--max_audio_sec 60` uses the full clips at roughly twice the cost.
 
-## 10. AI assistance disclosure
+## 11. AI assistance disclosure
 
 This project was implemented with help from **Claude Code** (Anthropic), which inspected the dataset, wrote the code and ran the verification tests listed in the session. All outputs were checked by running them.
 

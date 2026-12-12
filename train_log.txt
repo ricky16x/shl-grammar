@@ -1,0 +1,105 @@
+# Console output of a real CPU training run (AMD Ryzen 5 5600H, 6 cores / 12 threads, 15 GB RAM)
+# Command: python train.py --dataset_dir ./dataset --device cpu --epochs 6 --num_workers 2
+# All other arguments are defaults. Process exit code: 0
+
+Device: cpu (CUDA hidden; torch 2.15.0+cpu, 10 threads)
+Dataset: 68 labelled samples -> train 54 / val 14 (seeded stratified group split, val_ratio=0.2)
+Parameters: frozen 203,853,952 | trainable 2,531,868
+Optimizer: AdamW, 4 parameter groups
+  [    seq_decay] lr=1.0e-05 weight_decay=0.01 tensors=14 params=1,868,032
+  [ seq_no_decay] lr=1.0e-05 weight_decay=0.0 tensors=20 params=7,169
+  [   head_decay] lr=1.0e-03 weight_decay=0.01 tensors=3 params=655,616
+  [head_no_decay] lr=1.0e-03 weight_decay=0.0 tensors=5 params=1,051
+Schedule: 84 optimizer steps (14/epoch), warmup 8, then cosine
+Loss: 0.5 * L1 + 0.5 * MSE | grad clip 1.0
+  epoch 1 step 1/14 loss 0.0647 grad_norm 2.849
+  epoch 1 step 2/14 loss 0.3405 grad_norm 1.987
+  epoch 1 step 3/14 loss 1.1017 grad_norm 1.725
+  epoch 1 step 4/14 loss 0.3769 grad_norm 1.411
+  epoch 1 step 5/14 loss 0.5602 grad_norm 4.741
+  epoch 1 step 6/14 loss 0.2983 grad_norm 1.141
+  epoch 1 step 7/14 loss 0.8596 grad_norm 1.801
+  epoch 1 step 8/14 loss 1.7212 grad_norm 2.027
+  epoch 1 step 9/14 loss 1.0248 grad_norm 1.386
+  epoch 1 step 10/14 loss 0.8235 grad_norm 1.696
+  epoch 1 step 11/14 loss 0.5228 grad_norm 1.453
+  epoch 1 step 12/14 loss 0.2069 grad_norm 4.663
+  epoch 1 step 13/14 loss 0.4765 grad_norm 1.261
+  epoch 1 step 14/14 loss 0.7173 grad_norm 8.040
+Epoch 1/6 | train L1 0.6023 MSE 0.6919 total 0.6471 | grad_norm mean 2.584 last 8.040 (pre-clip) | val Pearson 0.6255 RMSE 0.7511 | lr_seq 9.85e-06 lr_head 9.85e-04 | 283.8s | new best -> best.pt
+  epoch 2 step 1/14 loss 1.0173 grad_norm 2.026
+  epoch 2 step 2/14 loss 0.5087 grad_norm 4.112
+  epoch 2 step 3/14 loss 0.2724 grad_norm 1.784
+  epoch 2 step 4/14 loss 0.3331 grad_norm 1.410
+  epoch 2 step 5/14 loss 1.2782 grad_norm 2.462
+  epoch 2 step 6/14 loss 0.7664 grad_norm 2.652
+  epoch 2 step 7/14 loss 0.1649 grad_norm 2.853
+  epoch 2 step 8/14 loss 0.5295 grad_norm 8.490
+  epoch 2 step 9/14 loss 0.1593 grad_norm 1.522
+  epoch 2 step 10/14 loss 0.4369 grad_norm 6.278
+  epoch 2 step 11/14 loss 0.1570 grad_norm 1.406
+  epoch 2 step 12/14 loss 1.0927 grad_norm 6.369
+  epoch 2 step 13/14 loss 0.7034 grad_norm 7.382
+  epoch 2 step 14/14 loss 0.9037 grad_norm 6.559
+Epoch 2/6 | train L1 0.5696 MSE 0.5965 total 0.5831 | grad_norm mean 3.950 last 6.559 (pre-clip) | val Pearson 0.6020 RMSE 0.7118 | lr_seq 8.39e-06 lr_head 8.39e-04 | 287.7s | new best -> best.pt
+  epoch 3 step 1/14 loss 0.6676 grad_norm 12.831
+  epoch 3 step 2/14 loss 1.3481 grad_norm 15.558
+  epoch 3 step 3/14 loss 0.3434 grad_norm 2.531
+  epoch 3 step 4/14 loss 0.2476 grad_norm 4.892
+  epoch 3 step 5/14 loss 0.2012 grad_norm 1.581
+  epoch 3 step 6/14 loss 0.8011 grad_norm 4.349
+  epoch 3 step 7/14 loss 0.1947 grad_norm 10.396
+  epoch 3 step 8/14 loss 0.5293 grad_norm 6.087
+  epoch 3 step 9/14 loss 0.2777 grad_norm 7.064
+  epoch 3 step 10/14 loss 0.8978 grad_norm 6.364
+  epoch 3 step 11/14 loss 1.4322 grad_norm 15.967
+  epoch 3 step 12/14 loss 0.3398 grad_norm 3.134
+  epoch 3 step 13/14 loss 0.6374 grad_norm 16.493
+  epoch 3 step 14/14 loss 0.3269 grad_norm 11.757
+Epoch 3/6 | train L1 0.5852 MSE 0.6120 total 0.5986 | grad_norm mean 8.500 last 11.757 (pre-clip) | val Pearson 0.6015 RMSE 0.6995 | lr_seq 5.82e-06 lr_head 5.82e-04 | 306.7s | new best -> best.pt
+  epoch 4 step 1/14 loss 0.4289 grad_norm 6.481
+  epoch 4 step 2/14 loss 0.6239 grad_norm 15.271
+  epoch 4 step 3/14 loss 0.1438 grad_norm 2.257
+  epoch 4 step 4/14 loss 1.0261 grad_norm 13.855
+  epoch 4 step 5/14 loss 1.7886 grad_norm 16.933
+  epoch 4 step 6/14 loss 0.3415 grad_norm 12.763
+  epoch 4 step 7/14 loss 0.5694 grad_norm 10.798
+  epoch 4 step 8/14 loss 0.2736 grad_norm 5.480
+  epoch 4 step 9/14 loss 0.3052 grad_norm 6.705
+  epoch 4 step 10/14 loss 0.6820 grad_norm 9.731
+  epoch 4 step 11/14 loss 0.5584 grad_norm 5.948
+  epoch 4 step 12/14 loss 0.3252 grad_norm 5.898
+  epoch 4 step 13/14 loss 0.1751 grad_norm 2.665
+  epoch 4 step 14/14 loss 0.1513 grad_norm 11.158
+Epoch 4/6 | train L1 0.5379 MSE 0.5461 total 0.5420 | grad_norm mean 8.996 last 11.158 (pre-clip) | val Pearson 0.6187 RMSE 0.6753 | lr_seq 2.99e-06 lr_head 2.99e-04 | 284.3s | new best -> best.pt
+  epoch 5 step 1/14 loss 0.1516 grad_norm 11.503
+  epoch 5 step 2/14 loss 0.1478 grad_norm 2.231
+  epoch 5 step 3/14 loss 1.1894 grad_norm 23.484
+  epoch 5 step 4/14 loss 0.4091 grad_norm 15.535
+  epoch 5 step 5/14 loss 0.1768 grad_norm 3.427
+  epoch 5 step 6/14 loss 0.6752 grad_norm 3.441
+  epoch 5 step 7/14 loss 0.3176 grad_norm 3.734
+  epoch 5 step 8/14 loss 0.6594 grad_norm 7.831
+  epoch 5 step 9/14 loss 0.4404 grad_norm 5.894
+  epoch 5 step 10/14 loss 0.2284 grad_norm 2.355
+  epoch 5 step 11/14 loss 1.5022 grad_norm 25.459
+  epoch 5 step 12/14 loss 0.8287 grad_norm 8.656
+  epoch 5 step 13/14 loss 0.1011 grad_norm 4.688
+  epoch 5 step 14/14 loss 0.2819 grad_norm 14.283
+Epoch 5/6 | train L1 0.5175 MSE 0.5149 total 0.5162 | grad_norm mean 9.466 last 14.283 (pre-clip) | val Pearson 0.6200 RMSE 0.6684 | lr_seq 8.14e-07 lr_head 8.14e-05 | 297.4s | new best -> best.pt
+  epoch 6 step 1/14 loss 0.3806 grad_norm 13.656
+  epoch 6 step 2/14 loss 0.3763 grad_norm 9.976
+  epoch 6 step 3/14 loss 0.8839 grad_norm 15.403
+  epoch 6 step 4/14 loss 0.9417 grad_norm 21.137
+  epoch 6 step 5/14 loss 0.2173 grad_norm 4.913
+  epoch 6 step 6/14 loss 0.2569 grad_norm 8.041
+  epoch 6 step 7/14 loss 0.2412 grad_norm 6.902
+  epoch 6 step 8/14 loss 0.3925 grad_norm 9.814
+  epoch 6 step 9/14 loss 0.6731 grad_norm 5.477
+  epoch 6 step 10/14 loss 0.2092 grad_norm 13.034
+  epoch 6 step 11/14 loss 1.1562 grad_norm 6.876
+  epoch 6 step 12/14 loss 0.2985 grad_norm 8.713
+  epoch 6 step 13/14 loss 0.8935 grad_norm 14.495
+  epoch 6 step 14/14 loss 0.3686 grad_norm 6.011
+Epoch 6/6 | train L1 0.5198 MSE 0.5329 total 0.5263 | grad_norm mean 10.318 last 6.011 (pre-clip) | val Pearson 0.6205 RMSE 0.6678 | lr_seq 0.00e+00 lr_head 0.00e+00 | 275.9s | new best -> best.pt
+Done. Best val RMSE 0.6678 (Pearson 0.6205) at epoch 6. Checkpoints in checkpoints/

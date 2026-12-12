@@ -221,8 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-# Private instructions
+# Private instructions & local guides
 PROMPT.md
+system_design_guide.md
 
 # ===== SHL Spoken Grammar Scoring project rules =====
 # Dataset - NEVER UPLOAD
@@ -276,7 +277,7 @@ tensorboard/
 *.log
 
 # Generated predictions and temporary files
-preds.csv
+# (preds.csv / preds_test.csv are small and intentionally tracked as results)
 predictions.csv
 *.tmp
 *.temp

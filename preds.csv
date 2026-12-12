@@ -1,0 +1,15 @@
+sample_id,true_score,predicted_score
+audio_86,1.5,2.7344
+audio_80,2,2.7048
+audio_369_2,2,2.4677
+audio_289,2,2.4974
+audio_229,2.5,2.7498
+audio_284,2.5,2.7975
+audio_253,3,2.8950
+audio_319,3,2.7113
+audio_90,3,2.7926
+audio_183,3,2.9861
+audio_315_2,3,2.7253
+audio_94,3.5,2.9930
+audio_207,3.5,2.8672
+audio_300,4.5,2.8460
