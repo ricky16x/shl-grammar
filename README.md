@@ -7,6 +7,8 @@ This pipeline predicts a spoken-English grammar score from **1 to 5** for an aud
 | `train.py` | Everything needed for training: audio I/O, transcript generation, `Dataset`/collate, model, optimizer, scheduler, metrics and checkpoints |
 | `test.py` | Inference and evaluation. It imports the model and data components from `train.py` and writes `preds.csv` |
 | `requirements.txt` | Python dependencies (CPU wheels) |
+| `train_log.txt` | Full console output from the 6-epoch CPU training run |
+| `Claude.txt` | Exported Claude Code session transcript |
 
 ## 1. Dataset structure (as found on disk)
 
@@ -130,4 +132,4 @@ For reference, always predicting the training mean (2.87) gives a validation RMS
 
 This project was implemented with help from **Claude Code** (Anthropic), which inspected the dataset, wrote the code and ran the verification tests listed in the session. All outputs were checked by running them.
 
-* Claude Code session (public link or exported transcript): **`<ADD LINK / PATH HERE>`**
+* Claude Code session (public link or exported transcript): [**`Claude.txt`**](Claude.txt)
