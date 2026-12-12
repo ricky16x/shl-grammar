@@ -221,3 +221,73 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Private instructions
+PROMPT.md
+
+# ===== SHL Spoken Grammar Scoring project rules =====
+# Dataset - NEVER UPLOAD
+dataset/
+data/
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# Model checkpoints and pretrained weights
+checkpoints/
+outputs/
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Generated transcript cache (derived from the dataset)
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Hugging Face and model caches
+.cache/
+huggingface_cache/
+transformers_cache/
+
+# Training outputs
+logs/
+runs/
+wandb/
+tensorboard/
+*.log
+
+# Generated predictions and temporary files
+preds.csv
+predictions.csv
+*.tmp
+*.temp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

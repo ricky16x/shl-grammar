@@ -1,0 +1,8 @@
+# CPU-only stack. Install torch/torchaudio from the CPU wheel index first:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchaudio>=2.2
+transformers>=4.40,<5
+soundfile>=0.12
+numpy>=1.24
+# System dependency (not pip): ffmpeg, used to decode the AAC/MP4 files named *.wav
